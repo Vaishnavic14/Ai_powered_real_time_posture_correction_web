@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Gym Posture AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body>
+    <div class="app-container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="dashboard.html"
+                    style="color: var(--text-muted); text-decoration: none; font-size: 1.5rem;">←</a>
+                <h1 style="font-size: 1.5rem; margin: 0;">Workout History</h1>
+            </div>
+        </header>
+
+        <div class="history-list" id="history-container">
+            <!-- History items will be injected here -->
+            <div style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                Loading history...
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        Auth.checkAuth();
+        const user = Auth.getCurrentUser();
+        const container = document.getElementById('history-container');
+
+        if (user && user.history && user.history.length > 0) {
+            container.innerHTML = ''; // Clear loading message
+
+            user.history.forEach(session => {
+                const date = new Date(session.date);
+                const dateStr = date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+                const timeStr = date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.style.background = 'var(--card-bg)';
+                item.style.borderRadius = '15px';
+                item.style.padding = '1.5rem';
+                item.style.marginBottom = '1rem';
+                item.style.display = 'flex';
+                item.style.justifyContent = 'space-between';
+                item.style.alignItems = 'center';
+                item.style.border = '1px solid rgba(255,255,255,0.05)';
+
+                item.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="background: rgba(255,255,255,0.1); width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            ${getExerciseIcon(session.exercise)}
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.1rem; text-transform: capitalize;">${session.exercise}</h3>
+                            <p style="margin: 0.2rem 0 0 0; color: var(--text-muted); font-size: 0.9rem;">${dateStr} • ${timeStr}</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--success-color);">${session.reps}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Reps</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        } else {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 3rem;">
+                    <span style="font-size: 3rem; opacity: 0.5;">📝</span>
+                    <h3 style="margin-top: 1rem;">No history yet</h3>
+                    <p style="color: var(--text-muted);">Complete your first workout to see it here!</p>
+                    <a href="dashboard.html" class="btn-primary" style="display: inline-block; margin-top: 1rem;">Start Workout</a>
+                </div>
+            `;
+        }
+
+        function getExerciseIcon(type) {
+            const icons = {
+                'squat': '🏋️',
+                'pushup': '💪',
+                'deadlift': '🏋️‍♂️',
+                'benchpress': '🏋️‍♀️',
+                'shoulderpress': '🙆',
+                'lunges': '🦵',
+                'plank': '📏',
+                'bicepcurl': '💪'
+            };
+            return icons[type] || '🏃';
+        }
+    </script>
+</body>
+
+</html>

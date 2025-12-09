@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gym Posture AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="dashboard-header">
+            <div class="brand" style="display: flex; align-items: center; gap: 1rem;">
+                <img src="assets/logo.png" alt="Gym Posture AI" style="height: 50px; width: auto;">
+                <h1 style="font-size: 1.5rem; margin: 0;">Gym Posture AI</h1>
+            </div>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar">U</div>
+                <div>
+                    <h2 id="user-name">Welcome User</h2>
+                    <a href="profile.html"
+                        style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">View Profile</a>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="Auth.logout()">Sign Out</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Reps</div>
+                <div class="stat-value" id="total-squats">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Sessions Completed</div>
+                <div class="stat-value" id="total-sessions">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Last Session</div>
+                <div class="stat-value" style="font-size: 1.2rem; margin-top: 1rem;" id="last-session">-</div>
+            </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="progress-section"
+            style="background: var(--card-bg); border-radius: 20px; padding: 1.5rem; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="margin: 0; font-size: 1.2rem;">Your Progress</h2>
+                <a href="history.html"
+                    style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">View History →</a>
+            </div>
+            <div id="progress-stats" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div style="color: var(--text-muted);">No workouts yet. Start training!</div>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 1.5rem;">Select Exercise</h2>
+        <div class="exercise-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+            <!-- Squat Card -->
+            <div class="exercise-card" onclick="selectExercise('squat')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #00d2ff, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">🏋️</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Squat</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Legs & Glutes</p>
+                </div>
+            </div>
+
+            <!-- Pushup Card -->
+            <div class="exercise-card" onclick="selectExercise('pushup')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #ff0055, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">💪</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Pushup</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Chest & Arms</p>
+                </div>
+            </div>
+
+            <!-- Deadlift Card -->
+            <div class="exercise-card" onclick="selectExercise('deadlift')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #ffaa00, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">🏋️‍♂️</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Deadlift</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Back & Legs</p>
+                </div>
+            </div>
+
+            <!-- Bench Press Card -->
+            <div class="exercise-card" onclick="selectExercise('benchpress')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #00ff88, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">🏋️‍♀️</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Bench Press</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Chest & Triceps</p>
+                </div>
+            </div>
+
+            <!-- Shoulder Press Card -->
+            <div class="exercise-card" onclick="selectExercise('shoulderpress')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #ff5500, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">🙆</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Shoulder Press</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Shoulders</p>
+                </div>
+            </div>
+
+            <!-- Lunges Card -->
+            <div class="exercise-card" onclick="selectExercise('lunges')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #aa00ff, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">🦵</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Lunges</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Legs</p>
+                </div>
+            </div>
+
+            <!-- Plank Card -->
+            <div class="exercise-card" onclick="selectExercise('plank')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #00aaff, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">📏</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Plank</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Core</p>
+                </div>
+            </div>
+
+            <!-- Bicep Curl Card -->
+            <div class="exercise-card" onclick="selectExercise('bicepcurl')"
+                style="cursor: pointer; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease;">
+                <div
+                    style="height: 150px; background: linear-gradient(45deg, #ff00aa, #0f0f1a); display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">💪</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: white;">Bicep Curl</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Arms</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        Auth.checkAuth();
+        const user = Auth.getCurrentUser();
+
+        if (user) {
+            document.getElementById('user-name').textContent = `Welcome, ${user.name.split(' ')[0]}`;
+            document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
+
+            document.getElementById('total-squats').textContent = user.stats.totalSquats;
+            document.getElementById('total-sessions').textContent = user.stats.totalSessions;
+
+            if (user.stats.lastSessionDate) {
+                const date = new Date(user.stats.lastSessionDate);
+                document.getElementById('last-session').textContent = date.toLocaleDateString();
+            }
+
+            // Calculate Progress Stats
+            if (user.history && user.history.length > 0) {
+                const stats = {};
+                user.history.forEach(session => {
+                    stats[session.exercise] = (stats[session.exercise] || 0) + session.reps;
+                });
+
+                const progressContainer = document.getElementById('progress-stats');
+                progressContainer.innerHTML = '';
+
+                Object.entries(stats).forEach(([exercise, reps]) => {
+                    const pill = document.createElement('div');
+                    pill.style.background = 'rgba(255,255,255,0.05)';
+                    pill.style.padding = '0.5rem 1rem';
+                    pill.style.borderRadius = '20px';
+                    pill.style.fontSize = '0.9rem';
+                    pill.innerHTML = `<span style="text-transform: capitalize; color: var(--text-muted);">${exercise}:</span> <span style="color: var(--success-color); font-weight: bold;">${reps}</span>`;
+                    progressContainer.appendChild(pill);
+                });
+            }
+        }
+
+        function selectExercise(type) {
+            localStorage.setItem('currentExercise', type);
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>
